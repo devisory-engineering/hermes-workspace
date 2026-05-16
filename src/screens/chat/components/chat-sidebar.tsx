@@ -1033,9 +1033,10 @@ function ChatSidebarComponent({
       )}
 
       {/* ── HermesWorld featured link (gold castle, NEW badge) ────── */}
-      {/* Hide when VITE_HERMESWORLD_ENABLED is explicitly '0' */}
+      {/* Cloudvisor hardening: HermesWorld is opt-in (was opt-out).         */}
+      {/* Show only when VITE_HERMESWORLD_ENABLED is explicitly '1'.         */}
       {!isVisuallyCollapsed &&
-        (import.meta as any).env?.VITE_HERMESWORLD_ENABLED !== '0' && (
+        (import.meta as any).env?.VITE_HERMESWORLD_ENABLED === '1' && (
         <div className="px-2 pb-2">
           <Link
             to="/playground"
